@@ -2490,6 +2490,22 @@ export const MESSAGE_REGISTRY = {
     "close": {
       "en": "Close",
       "zh": "关闭"
+    },
+    "exportColumns": {
+      "en": "Columns to export",
+      "zh": "导出列"
+    },
+    "columnAddress": {
+      "en": "Address",
+      "zh": "邮箱地址"
+    },
+    "columnPassword": {
+      "en": "Password",
+      "zh": "邮箱密码"
+    },
+    "columnLoginUrl": {
+      "en": "Login URL",
+      "zh": "登录链接"
     }
   },
   "views.admin.BatchCreate": {
@@ -2531,8 +2547,112 @@ export const MESSAGE_REGISTRY = {
       "zh": "已保存结果：{count}"
     },
     "batchSecurity": {
-      "en": "Anyone holding these links can access the mailboxes. Private deployments still require site-access credentials. Results stay in memory until you leave this view or clear them.",
-      "zh": "任何持有这些链接的人都可访问邮箱。私有部署仍需要站点访问凭据。结果仅保存在内存中，离开此页面或清空后即消失。"
+      "en": "Anyone holding these credentials or links can access the mailboxes. Private deployments still require site-access credentials. Results stay in memory until you leave this view or clear them.",
+      "zh": "任何持有这些密码或链接的人都可访问邮箱。私有部署仍需要站点访问凭据。结果仅保存在内存中，离开此页面或清空后即消失。"
+    },
+    "nameRuleTitle": {
+      "en": "Name generation rules",
+      "zh": "名称生成规则"
+    },
+    "totalLength": {
+      "en": "Length {current} / {max}",
+      "zh": "总长度 {current} / {max}"
+    },
+    "charset": {
+      "en": "Character set",
+      "zh": "随机字符集"
+    },
+    "charsetAlnum": {
+      "en": "Letters + digits (a-z0-9)",
+      "zh": "小写字母 + 数字 (a-z0-9)"
+    },
+    "charsetAlpha": {
+      "en": "Letters only (a-z)",
+      "zh": "仅小写字母 (a-z)"
+    },
+    "charsetDigit": {
+      "en": "Digits only (0-9)",
+      "zh": "仅数字 (0-9)"
+    },
+    "charsetAlphaNum": {
+      "en": "Letter first + digits",
+      "zh": "字母开头 + 数字"
+    },
+    "randomLength": {
+      "en": "Random length",
+      "zh": "随机长度"
+    },
+    "namePrefix": {
+      "en": "Starts with (prefix)",
+      "zh": "开头字符串（前缀）"
+    },
+    "namePrefixPlaceholder": {
+      "en": "Optional, e.g. vip",
+      "zh": "可选，例如 vip"
+    },
+    "nameSuffix": {
+      "en": "Ends with (suffix)",
+      "zh": "结尾字符串（后缀）"
+    },
+    "nameSuffixPlaceholder": {
+      "en": "Optional, e.g. 2026",
+      "zh": "可选，例如 2026"
+    },
+    "affixFilteredTip": {
+      "en": "Normalized to: {value}",
+      "zh": "已按规则过滤为：{value}"
+    },
+    "affixTooLong": {
+      "en": "Prefix and suffix together can be at most {max} characters.",
+      "zh": "前缀与后缀合计最多 {max} 个字符。"
+    },
+    "invalidRandomLength": {
+      "en": "Random length must be an integer from 1 to {max}.",
+      "zh": "随机长度需为 1–{max} 的整数。"
+    },
+    "insufficientSpace": {
+      "en": "Current length and charset cannot generate {count} unique names. Increase the length or widen the charset.",
+      "zh": "当前长度与字符集组合空间不足，无法生成 {count} 个不重复邮箱，请增加长度或更换字符集。"
+    },
+    "namePreview": {
+      "en": "Preview",
+      "zh": "效果预览"
+    },
+    "refreshPreview": {
+      "en": "Roll",
+      "zh": "换一个"
+    },
+    "resultPanelTitle": {
+      "en": "Generated mailboxes",
+      "zh": "本次生成结果"
+    },
+    "resultTextareaPlaceholder": {
+      "en": "Created mailboxes and passwords will appear here line by line (email----password)...",
+      "zh": "批量创建完成后，将在此逐行显示邮箱与密码（邮箱----密码）…"
+    },
+    "copyResults": {
+      "en": "Copy all",
+      "zh": "复制全部"
+    },
+    "copySuccess": {
+      "en": "Copied to clipboard",
+      "zh": "已复制到剪贴板"
+    },
+    "formatDash": {
+      "en": "Email----Password",
+      "zh": "邮箱----密码"
+    },
+    "formatComma": {
+      "en": "Email,Password",
+      "zh": "邮箱,密码"
+    },
+    "formatSpace": {
+      "en": "Email Password",
+      "zh": "邮箱 密码"
+    },
+    "formatAddressOnly": {
+      "en": "Email only",
+      "zh": "仅邮箱"
     },
   },
   "views.admin.CreateAccount": {

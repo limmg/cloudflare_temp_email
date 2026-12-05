@@ -38,6 +38,7 @@ const createdAddress = ref("")
 
 const busy = ref(false)
 const creationMode = ref('single')
+const batchResultHost = ref(null)
 
 const invalidDomain = computed(() => !emailDomain.value
     || (subdomainMode.value === "custom" && !customSubdomain.value.trim()))
@@ -49,6 +50,7 @@ const invalidExpiry = computed(() => {
 })
 const batchOptions = computed(() => ({
     enablePrefix: enablePrefix.value,
+    globalPrefix: enablePrefix.value ? (openSettings.value.prefix || '') : '',
     enableRandomSubdomain: subdomainMode.value === 'random',
     domain: subdomainMode.value === 'custom'
         ? `${customSubdomain.value.trim()}.${emailDomain.value}`
@@ -157,71 +159,75 @@ onMounted(async () => {
     <div class="center">
         <AddressCredentialModal v-model:show="showReultModal" :address="createdAddress" :jwt="result"
             :address-password="addressPassword" />
-        <n-card :bordered="false" embedded style="max-width: 600px;">
-            <n-form-item-row :label="t('creationMode')">
-                <n-radio-group v-model:value="creationMode" name="admin-creation-mode" :disabled="busy || generateNameLoading">
-                    <n-space>
-                        <n-radio value="single">{{ t('singleMode') }}</n-radio>
-                        <n-radio value="batch">{{ t('batchMode') }}</n-radio>
-                    </n-space>
-                </n-radio-group>
-            </n-form-item-row>
-            <n-form-item-row v-if="openSettings.prefix" :label="t('enablePrefix')">
-                <n-switch :disabled="busy" v-model:value="enablePrefix" :round="false" />
-            </n-form-item-row>
-            <n-form-item-row :label="t(creationMode === 'single' ? 'address' : 'domain')">
-                <n-spin :show="generateNameLoading" style="width: 100%;">
-                    <div>
-                        <n-button v-if="creationMode === 'single'" :disabled="busy" @click="generateName" style="margin-bottom: 10px;">
-                            {{ t('generateName') }}
-                        </n-button>
-                        <n-input-group>
-                            <n-input-group-label v-if="creationMode === 'single' && enablePrefix && openSettings.prefix">
-                                {{ openSettings.prefix }}
-                            </n-input-group-label>
-                            <n-input v-if="creationMode === 'single'" :disabled="busy" v-model:value="emailName" />
-                            <n-input-group-label v-if="creationMode === 'single'">@</n-input-group-label>
-                            <n-select :disabled="busy" v-model:value="emailDomain" :consistent-menu-width="false"
-                                :options="openSettings.domains" />
-                        </n-input-group>
-                    </div>
-                </n-spin>
-            </n-form-item-row>
-            <n-form-item-row v-if="canUseRandomSubdomain">
-                <div style="width: 100%;">
-                    <n-radio-group :disabled="busy" v-model:value="subdomainMode">
-                        <n-space vertical>
-                            <n-radio value="normal">{{ t('normalSubdomain') }}</n-radio>
-                            <n-radio value="random">{{ t('enableRandomSubdomain') }}</n-radio>
-                            <n-radio value="custom">{{ t('enableCustomSubdomain') }}</n-radio>
+        <div :class="['create-layout', { 'create-layout--batch': creationMode === 'batch' }]">
+            <n-card :bordered="false" embedded class="create-config-card">
+                <n-form-item-row :label="t('creationMode')">
+                    <n-radio-group v-model:value="creationMode" name="admin-creation-mode" :disabled="busy || generateNameLoading">
+                        <n-space>
+                            <n-radio value="single">{{ t('singleMode') }}</n-radio>
+                            <n-radio value="batch">{{ t('batchMode') }}</n-radio>
                         </n-space>
                     </n-radio-group>
-                    <p v-if="subdomainMode === 'random'" style="margin: 8px 0 0; opacity: 0.75;">
-                        {{ t('randomSubdomainTip') }}
-                    </p>
-                    <n-input-group v-if="subdomainMode === 'custom'" style="margin-top: 8px;">
-                        <n-input :disabled="busy" v-model:value="customSubdomain" />
-                        <n-input-group-label>.{{ emailDomain }}</n-input-group-label>
-                    </n-input-group>
-                </div>
-            </n-form-item-row>
-            <n-form-item-row v-if="openSettings.enableAddressExpiry" :label="t('expiresAt')">
-                <div style="width: 100%;">
-                    <n-select v-model:value="expiryMode" :disabled="busy" :options="expiryOptions" />
-                    <n-date-picker v-if="expiryMode === 'custom'" v-model:value="expiresAt"
-                        type="datetime" format="yyyy-MM-dd HH:mm:ss" clearable :disabled="busy"
-                        :placeholder="t('selectExpiryDateTime')"
-                        :is-date-disabled="(ts) => ts < new Date().setHours(0, 0, 0, 0)"
-                        style="width: 100%; margin-top: 8px;" />
-                </div>
-            </n-form-item-row>
-            <n-button v-if="creationMode === 'single'" @click="newEmail" type="primary" block :loading="loading"
-                :disabled="busy || generateNameLoading || invalidDomain || invalidExpiry">
-                {{ t('createEmailAddress') }}
-            </n-button>
-            <BatchCreate v-show="creationMode === 'batch'" :options="batchOptions" :address-regex="addressRegex"
-                :disabled="invalidDomain || invalidExpiry || generateNameLoading || creationMode !== 'batch'" @busy="busy = $event" />
-        </n-card>
+                </n-form-item-row>
+                <n-form-item-row v-if="openSettings.prefix" :label="t('enablePrefix')">
+                    <n-switch :disabled="busy" v-model:value="enablePrefix" />
+                </n-form-item-row>
+                <n-form-item-row :label="t(creationMode === 'single' ? 'address' : 'domain')">
+                    <n-spin :show="generateNameLoading" style="width: 100%;">
+                        <div>
+                            <n-button v-if="creationMode === 'single'" :disabled="busy" @click="generateName" style="margin-bottom: 10px;">
+                                {{ t('generateName') }}
+                            </n-button>
+                            <n-input-group>
+                                <n-input-group-label v-if="creationMode === 'single' && enablePrefix && openSettings.prefix">
+                                    {{ openSettings.prefix }}
+                                </n-input-group-label>
+                                <n-input v-if="creationMode === 'single'" :disabled="busy" v-model:value="emailName" />
+                                <n-input-group-label v-if="creationMode === 'single'">@</n-input-group-label>
+                                <n-select :disabled="busy" v-model:value="emailDomain" :consistent-menu-width="false"
+                                    :options="openSettings.domains" />
+                            </n-input-group>
+                        </div>
+                    </n-spin>
+                </n-form-item-row>
+                <n-form-item-row v-if="canUseRandomSubdomain">
+                    <div style="width: 100%;">
+                        <n-radio-group :disabled="busy" v-model:value="subdomainMode">
+                            <n-space vertical>
+                                <n-radio value="normal">{{ t('normalSubdomain') }}</n-radio>
+                                <n-radio value="random">{{ t('enableRandomSubdomain') }}</n-radio>
+                                <n-radio value="custom">{{ t('enableCustomSubdomain') }}</n-radio>
+                            </n-space>
+                        </n-radio-group>
+                        <p v-if="subdomainMode === 'random'" style="margin: 8px 0 0; opacity: 0.75;">
+                            {{ t('randomSubdomainTip') }}
+                        </p>
+                        <n-input-group v-if="subdomainMode === 'custom'" style="margin-top: 8px;">
+                            <n-input :disabled="busy" v-model:value="customSubdomain" />
+                            <n-input-group-label>.{{ emailDomain }}</n-input-group-label>
+                        </n-input-group>
+                    </div>
+                </n-form-item-row>
+                <n-form-item-row v-if="openSettings.enableAddressExpiry" :label="t('expiresAt')">
+                    <div style="width: 100%;">
+                        <n-select v-model:value="expiryMode" :disabled="busy" :options="expiryOptions" />
+                        <n-date-picker v-if="expiryMode === 'custom'" v-model:value="expiresAt"
+                            type="datetime" format="yyyy-MM-dd HH:mm:ss" clearable :disabled="busy"
+                            :placeholder="t('selectExpiryDateTime')"
+                            :is-date-disabled="(ts) => ts < new Date().setHours(0, 0, 0, 0)"
+                            style="width: 100%; margin-top: 8px;" />
+                    </div>
+                </n-form-item-row>
+                <n-button v-if="creationMode === 'single'" @click="newEmail" type="primary" block :loading="loading"
+                    :disabled="busy || generateNameLoading || invalidDomain || invalidExpiry">
+                    {{ t('createEmailAddress') }}
+                </n-button>
+                <BatchCreate v-show="creationMode === 'batch'" :options="batchOptions" :address-regex="addressRegex"
+                    :result-host="batchResultHost" :active="creationMode === 'batch'"
+                    :disabled="invalidDomain || invalidExpiry || generateNameLoading || creationMode !== 'batch'" @busy="busy = $event" />
+            </n-card>
+            <div v-show="creationMode === 'batch'" ref="batchResultHost" class="batch-result-host" />
+        </div>
     </div>
 </template>
 
@@ -229,8 +235,36 @@ onMounted(async () => {
 .center {
     display: flex;
     text-align: left;
-    place-items: center;
     justify-content: center;
-    margin: 20px;
+    margin: 10px 0 20px;
+}
+
+.create-layout {
+    width: 100%;
+    max-width: 600px;
+    transition: max-width 0.28s var(--apple-ease);
+}
+
+.create-layout--batch {
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: minmax(340px, 460px) minmax(320px, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.create-config-card {
+    width: 100%;
+}
+
+.batch-result-host {
+    min-width: 0;
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .create-layout--batch {
+        grid-template-columns: 1fr;
+    }
 }
 </style>

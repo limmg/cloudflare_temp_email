@@ -10,6 +10,7 @@
 
 ### Features
 
+- feat: |Admin| Support custom random name rules in batch mailbox creation (charset, default 8-char random length, optional prefix/suffix, live preview, and duplicate retry); add a side-by-side live result textarea (default `email----password` with one-click copy and format switcher) and include optional `password` column in CSV export
 - style: |Frontend| Redesign the storefront and admin UI with a high-translucency Apple Sonoma Glass visual system (System Blue, subtle spring micro-interactions, light/dark modes); default primary tabs to the left on desktop (auto-top on mobile), upgrade the header brand icon with a hover starlight flow effect, and remove the header version badge, About tab, and footer copyright bar
 - feat: |Mailbox| Optionally read stored mail for summaries and translations (off by default); both modes share a configurable model input limit that defaults to 24,000 characters.
 - feat: |Mailbox| Add on-demand summaries and in-place translation, including HTML emails. Readers can switch back to the original while a summary is loading, and switching between desktop and mobile readers restores the original. Enable the site's AI service with `ENABLE_MAIL_PROCESSING` (off by default). It supports Workers AI, OpenAI Chat Completions, OpenAI Responses, and Claude Messages and uses the existing AI address allowlist. The translation language can be selected in Mailbox Settings (#1243, #1244).
