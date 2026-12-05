@@ -264,13 +264,17 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .center {
-    max-width: 800px;
+    max-width: 820px;
     margin: 0 auto;
 }
 
 .n-card {
-    margin-top: 20px;
+    margin-top: 16px;
     width: 100%;
+}
+
+.no-mail {
+    padding: 40px 0;
 }
 
 .mail-title-unread {
@@ -283,7 +287,7 @@ onBeforeUnmount(() => {
     height: 7px;
     margin-right: 8px;
     border-radius: 50%;
-    background: #2080f0;
+    background: var(--apple-accent);
     content: '';
     vertical-align: middle;
 }

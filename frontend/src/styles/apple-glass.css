@@ -1,0 +1,599 @@
+/* Apple Sonoma Glass（macOS / iOS 柔和毛玻璃风）全局设计系统 */
+
+:root {
+  --apple-accent: #007aff;
+  --apple-accent-hover: #0066d6;
+  --apple-accent-soft: rgba(0, 122, 255, 0.12);
+  --apple-accent-soft-hover: rgba(0, 122, 255, 0.19);
+  --apple-accent-ring: rgba(0, 122, 255, 0.2);
+
+  --apple-text-primary: #1d1d1f;
+  --apple-text-secondary: #5e5e64;
+  --apple-text-tertiary: #86868b;
+
+  --apple-canvas-bg:
+    radial-gradient(circle at 10% 14%, rgba(0, 122, 255, 0.18), transparent 44%),
+    radial-gradient(circle at 88% 16%, rgba(175, 82, 222, 0.13), transparent 42%),
+    radial-gradient(circle at 74% 86%, rgba(52, 199, 89, 0.1), transparent 45%),
+    radial-gradient(circle at 18% 84%, rgba(56, 189, 248, 0.14), transparent 44%),
+    #ecf1fa;
+
+  --apple-glass-bg: rgba(255, 255, 255, 0.54);
+  --apple-glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --apple-glass-header-bg: rgba(255, 255, 255, 0.56);
+  --apple-glass-border: rgba(255, 255, 255, 0.76);
+  --apple-glass-hairline: rgba(15, 23, 42, 0.075);
+  --apple-glass-shadow: 0 12px 36px rgba(15, 23, 42, 0.065), 0 2px 6px rgba(15, 23, 42, 0.03);
+  --apple-glass-shadow-hover: 0 18px 44px rgba(15, 23, 42, 0.09), 0 4px 10px rgba(15, 23, 42, 0.04);
+  --apple-glass-inner-glow: inset 0 1px 0.5px rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+
+  --apple-surface-subtle: rgba(15, 23, 42, 0.045);
+  --apple-surface-subtle-hover: rgba(15, 23, 42, 0.08);
+  --apple-pill-active-bg: rgba(255, 255, 255, 0.86);
+  --apple-pill-active-shadow: 0 4px 14px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  --apple-reader-bg: rgba(255, 255, 255, 0.88);
+  --apple-badge-bg: rgba(52, 199, 89, 0.15);
+  --apple-badge-text: #15803d;
+  --apple-badge-border: rgba(52, 199, 89, 0.28);
+
+  --apple-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --apple-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --apple-radius-card: 22px;
+  --apple-radius-panel: 18px;
+  --apple-radius-control: 12px;
+  --apple-radius-pill: 9999px;
+}
+
+:root[data-theme='dark'] {
+  --apple-accent: #0a84ff;
+  --apple-accent-hover: #409cff;
+  --apple-accent-soft: rgba(10, 132, 255, 0.22);
+  --apple-accent-soft-hover: rgba(10, 132, 255, 0.3);
+  --apple-accent-ring: rgba(10, 132, 255, 0.3);
+
+  --apple-text-primary: #f5f5f7;
+  --apple-text-secondary: #a1a1a6;
+  --apple-text-tertiary: #8e8e93;
+
+  --apple-canvas-bg:
+    radial-gradient(circle at 12% 14%, rgba(10, 132, 255, 0.24), transparent 44%),
+    radial-gradient(circle at 88% 16%, rgba(139, 92, 246, 0.19), transparent 42%),
+    radial-gradient(circle at 75% 86%, rgba(16, 185, 129, 0.12), transparent 45%),
+    radial-gradient(circle at 18% 84%, rgba(56, 189, 248, 0.14), transparent 44%),
+    #090c12;
+
+  --apple-glass-bg: rgba(26, 29, 38, 0.5);
+  --apple-glass-bg-strong: rgba(28, 31, 42, 0.72);
+  --apple-glass-header-bg: rgba(20, 22, 30, 0.54);
+  --apple-glass-border: rgba(255, 255, 255, 0.11);
+  --apple-glass-hairline: rgba(255, 255, 255, 0.08);
+  --apple-glass-shadow: 0 14px 40px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.24);
+  --apple-glass-shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --apple-glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+
+  --apple-surface-subtle: rgba(255, 255, 255, 0.065);
+  --apple-surface-subtle-hover: rgba(255, 255, 255, 0.11);
+  --apple-pill-active-bg: rgba(255, 255, 255, 0.15);
+  --apple-pill-active-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+  --apple-reader-bg: rgba(24, 27, 36, 0.88);
+  --apple-badge-bg: rgba(48, 209, 88, 0.2);
+  --apple-badge-text: #5ee987;
+  --apple-badge-border: rgba(48, 209, 88, 0.3);
+}
+
+/* L0 氛围感弥散画布背景（覆盖 Naive UI n-global-style 的默认纯色底） */
+html {
+  min-height: 100%;
+  background: var(--apple-canvas-bg);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: transparent !important;
+  color: var(--apple-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+/* 保证外层布局透出底层画布，且不裁切毛玻璃卡片四周的弥散阴影 */
+.n-layout,
+.n-layout-scroll-container {
+  background-color: transparent !important;
+  overflow: visible !important;
+}
+
+/* L1 柔和毛玻璃主卡片（液态高透 + 顶部微高光，仅在一级容器应用 backdrop-filter） */
+.n-card {
+  background: var(--apple-glass-bg) !important;
+  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid var(--apple-glass-border) !important;
+  border-radius: var(--apple-radius-card) !important;
+  box-shadow: var(--apple-glass-shadow), var(--apple-glass-inner-glow);
+  transition: box-shadow 0.28s var(--apple-ease), border-color 0.28s var(--apple-ease), transform 0.36s var(--apple-spring);
+}
+
+.n-card .n-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--apple-surface-subtle) !important;
+  box-shadow: none;
+}
+
+/* 弹层统一玻璃化（Modal / Dialog / Drawer / Dropdown / Popover / Select / Message / Notification） */
+.n-dialog,
+.n-modal.n-card,
+.n-drawer,
+.n-dropdown-menu,
+.n-popover,
+.n-base-select-menu,
+.n-message,
+.n-notification {
+  background: var(--apple-glass-bg-strong) !important;
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid var(--apple-glass-border);
+  box-shadow: var(--apple-glass-shadow-hover), var(--apple-glass-inner-glow) !important;
+}
+
+.n-modal-mask,
+.n-drawer-mask {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* 主按钮柔光质感与轻微果冻弹性微动效 */
+.n-button {
+  transition:
+    background-color 0.22s var(--apple-ease),
+    border-color 0.22s var(--apple-ease),
+    color 0.22s var(--apple-ease),
+    box-shadow 0.24s var(--apple-ease),
+    transform 0.36s var(--apple-spring) !important;
+}
+
+.n-button:not(.n-button--disabled):hover {
+  transform: translateY(-1px) scale(1.018);
+}
+
+.n-button:not(.n-button--disabled):active {
+  transform: scale(0.955);
+}
+
+/* 组合输入框内的按钮不做横向缩放，避免与输入框接缝错位或贴边裁切 */
+.n-input-group .n-button:not(.n-button--disabled):hover {
+  transform: none;
+}
+
+.n-input-group .n-button:not(.n-button--disabled):active {
+  transform: scale(0.98);
+}
+
+/* 仅对真正的实心主按钮（非 text / secondary / tertiary / quaternary / ghost）施加苹果蓝微渐变与柔光阴影 */
+.n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--dashed):has(> .n-button__border) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--apple-accent) 88%, #ffffff 12%) 0%, var(--apple-accent) 100%) !important;
+  box-shadow: 0 6px 18px rgba(0, 122, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--dashed):not(.n-button--disabled):has(> .n-button__border):hover {
+  transform: translateY(-1.5px) scale(1.02);
+  box-shadow: 0 10px 24px rgba(0, 122, 255, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.n-button.n-button--primary-type:not(.n-button--secondary):not(.n-button--ghost):not(.n-button--dashed):not(.n-button--disabled):has(> .n-button__border):active {
+  transform: scale(0.96);
+}
+
+.n-button.n-button--primary-type.n-button--secondary {
+  background-color: var(--apple-accent-soft) !important;
+  color: var(--apple-accent) !important;
+}
+
+.n-button.n-button--primary-type.n-button--secondary:not(.n-button--disabled):hover {
+  background-color: var(--apple-accent-soft-hover) !important;
+}
+
+/* 输入框组合圆角贴合 */
+.n-input-group .n-input:first-child {
+  border-top-left-radius: var(--apple-radius-control);
+  border-bottom-left-radius: var(--apple-radius-control);
+}
+
+.n-input-group .n-button:last-child {
+  border-top-right-radius: var(--apple-radius-control);
+  border-bottom-right-radius: var(--apple-radius-control);
+}
+
+/* =========================================================
+   一级导航 Tabs（type="card"）：高透悬浮胶囊导航条 + 轻微果冻回弹
+   ========================================================= */
+.n-tabs.n-tabs--card-type > .n-tabs-nav {
+  background: var(--apple-glass-bg);
+  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid var(--apple-glass-border);
+  box-shadow: var(--apple-glass-shadow), var(--apple-glass-inner-glow);
+  padding: 6px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-nav-scroll-wrapper,
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-nav-scroll-content {
+  border: none !important;
+}
+
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-pad,
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-nav__prefix,
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-nav__suffix {
+  border: none !important;
+}
+
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-nav__prefix {
+  padding-right: 8px;
+}
+
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-tab-wrapper {
+  padding: 2px;
+}
+
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-tab-pad {
+  width: 2px;
+  border: none !important;
+}
+
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-tab {
+  border: none !important;
+  background-color: transparent !important;
+  border-radius: 13px !important;
+  padding: 8px 15px !important;
+  color: var(--apple-text-secondary) !important;
+  font-weight: 500;
+  transition:
+    background-color 0.22s var(--apple-ease),
+    color 0.22s var(--apple-ease),
+    box-shadow 0.24s var(--apple-ease),
+    transform 0.36s var(--apple-spring) !important;
+}
+
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-tab:hover {
+  background-color: var(--apple-surface-subtle) !important;
+  color: var(--apple-text-primary) !important;
+  transform: scale(1.03);
+}
+
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-tab:active {
+  transform: scale(0.95);
+}
+
+.n-tabs.n-tabs--card-type > .n-tabs-nav .n-tabs-tab.n-tabs-tab--active {
+  background-color: var(--apple-pill-active-bg) !important;
+  color: var(--apple-accent) !important;
+  font-weight: 600;
+  box-shadow: var(--apple-pill-active-shadow);
+}
+
+/* 左侧/右侧竖排一级导航适配 */
+.n-tabs.n-tabs--card-type.n-tabs--left > .n-tabs-nav,
+.n-tabs.n-tabs--card-type.n-tabs--right > .n-tabs-nav {
+  width: auto;
+  min-width: 128px;
+  margin-bottom: 0;
+  padding: 8px;
+  border-radius: 22px;
+  align-self: flex-start;
+  box-sizing: border-box;
+}
+
+.n-tabs.n-tabs--card-type.n-tabs--left > .n-tabs-nav .n-tabs-nav-scroll-wrapper,
+.n-tabs.n-tabs--card-type.n-tabs--right > .n-tabs-nav .n-tabs-nav-scroll-wrapper {
+  overflow: visible !important;
+  width: 100%;
+}
+
+.n-tabs.n-tabs--card-type.n-tabs--left > .n-tabs-nav .n-tabs-nav-scroll-content,
+.n-tabs.n-tabs--card-type.n-tabs--right > .n-tabs-nav .n-tabs-nav-scroll-content,
+.n-tabs.n-tabs--card-type.n-tabs--left > .n-tabs-nav .n-tabs-wrapper,
+.n-tabs.n-tabs--card-type.n-tabs--right > .n-tabs-nav .n-tabs-wrapper,
+.n-tabs.n-tabs--card-type.n-tabs--left > .n-tabs-nav .n-tabs-tab-wrapper,
+.n-tabs.n-tabs--card-type.n-tabs--right > .n-tabs-nav .n-tabs-tab-wrapper {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.n-tabs.n-tabs--card-type.n-tabs--left > .n-tabs-nav .n-tabs-tab,
+.n-tabs.n-tabs--card-type.n-tabs--right > .n-tabs-nav .n-tabs-tab {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 14px !important;
+}
+
+.n-tabs.n-tabs--card-type.n-tabs--left > .n-tabs-nav {
+  margin-right: 18px;
+}
+
+.n-tabs.n-tabs--card-type.n-tabs--right > .n-tabs-nav {
+  margin-left: 18px;
+}
+
+/* 防止左侧/右侧竖排导航时，嵌套 Tab 的 padding-left 与 content-box 叠加导致右侧被裁切，同时为弥散阴影保留自然过渡区 */
+.n-tabs.n-tabs--left > .n-tabs-pane-wrapper,
+.n-tabs.n-tabs--right > .n-tabs-pane-wrapper {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: visible !important;
+}
+
+.n-tabs.n-tabs--bar-type > .n-tabs-pane-wrapper {
+  overflow: visible !important;
+}
+
+.n-tab-pane {
+  box-sizing: border-box !important;
+  min-width: 0;
+}
+
+.n-tabs.n-tabs--top > .n-tabs-pane-wrapper > .n-tab-pane,
+.n-tabs.n-tabs--bottom > .n-tabs-pane-wrapper > .n-tab-pane {
+  padding: 0 0 12px !important;
+}
+
+.n-tabs.n-tabs--left > .n-tabs-pane-wrapper > .n-tab-pane {
+  padding: 0 0 8px 0 !important;
+}
+
+.n-tabs.n-tabs--right > .n-tabs-pane-wrapper > .n-tab-pane {
+  padding: 0 0 8px 0 !important;
+}
+
+.n-tabs.n-tabs--card-type.n-tabs--bottom > .n-tabs-nav {
+  margin-bottom: 0;
+  margin-top: 14px;
+}
+
+/* =========================================================
+   二级导航 Tabs（type="bar"）：轻量文字胶囊 + 果冻反馈
+   ========================================================= */
+.n-tabs.n-tabs--bar-type > .n-tabs-nav {
+  margin-bottom: 12px;
+}
+
+.n-tabs.n-tabs--bar-type > .n-tabs-nav .n-tabs-nav-scroll-content {
+  border-bottom: none !important;
+}
+
+.n-tabs.n-tabs--bar-type > .n-tabs-nav .n-tabs-bar {
+  display: none !important;
+}
+
+.n-tabs.n-tabs--bar-type > .n-tabs-nav .n-tabs-tab-pad {
+  width: 8px !important;
+}
+
+.n-tabs.n-tabs--bar-type > .n-tabs-nav .n-tabs-tab {
+  padding: 6px 13px !important;
+  border-radius: var(--apple-radius-pill) !important;
+  color: var(--apple-text-secondary) !important;
+  font-weight: 500;
+  transition:
+    background-color 0.22s var(--apple-ease),
+    color 0.22s var(--apple-ease),
+    transform 0.36s var(--apple-spring) !important;
+}
+
+.n-tabs.n-tabs--bar-type > .n-tabs-nav .n-tabs-tab:hover {
+  background-color: var(--apple-surface-subtle) !important;
+  color: var(--apple-text-primary) !important;
+  transform: translateY(-1px) scale(1.035);
+}
+
+.n-tabs.n-tabs--bar-type > .n-tabs-nav .n-tabs-tab:active {
+  transform: scale(0.95);
+}
+
+.n-tabs.n-tabs--bar-type > .n-tabs-nav .n-tabs-tab.n-tabs-tab--active {
+  background-color: var(--apple-accent-soft) !important;
+  color: var(--apple-accent) !important;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* =========================================================
+   iOS 分段控制器（用于登录页「登录邮箱 / 帮助」等切换）
+   ========================================================= */
+.n-tabs.apple-segmented-tabs > .n-tabs-nav {
+  background: var(--apple-surface-subtle);
+  padding: 4px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.n-tabs.apple-segmented-tabs > .n-tabs-nav .n-tabs-nav-scroll-content {
+  width: 100%;
+  border-bottom: none !important;
+}
+
+.n-tabs.apple-segmented-tabs > .n-tabs-nav .n-tabs-wrapper {
+  width: 100%;
+  display: flex;
+}
+
+.n-tabs.apple-segmented-tabs > .n-tabs-nav .n-tabs-tab-wrapper {
+  flex: 1 1 0;
+}
+
+.n-tabs.apple-segmented-tabs > .n-tabs-nav .n-tabs-tab-pad {
+  width: 4px;
+}
+
+.n-tabs.apple-segmented-tabs > .n-tabs-nav .n-tabs-bar {
+  display: none !important;
+}
+
+.n-tabs.apple-segmented-tabs > .n-tabs-nav .n-tabs-tab {
+  width: 100%;
+  justify-content: center;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  font-weight: 500;
+  color: var(--apple-text-secondary) !important;
+  background-color: transparent !important;
+  transition: background-color 0.22s var(--apple-ease), color 0.22s var(--apple-ease), box-shadow 0.22s var(--apple-ease) !important;
+}
+
+.n-tabs.apple-segmented-tabs > .n-tabs-nav .n-tabs-tab:hover {
+  background-color: transparent !important;
+  color: var(--apple-text-primary) !important;
+}
+
+.n-tabs.apple-segmented-tabs > .n-tabs-nav .n-tabs-tab.n-tabs-tab--active {
+  background: var(--apple-pill-active-bg) !important;
+  color: var(--apple-text-primary) !important;
+  font-weight: 600;
+  box-shadow: var(--apple-pill-active-shadow);
+}
+
+/* =========================================================
+   数据表格（去除生硬竖线与深框、柔和行 hover、等宽数字、马卡龙徽章）
+   ========================================================= */
+.n-data-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.n-data-table .n-data-table-wrapper {
+  border-radius: 14px;
+  border: 1px solid var(--apple-glass-hairline);
+  background: transparent;
+  overflow: hidden;
+}
+
+.n-data-table .n-data-table-th {
+  border-right: none !important;
+  border-bottom: 1px solid var(--apple-glass-hairline) !important;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.n-data-table .n-data-table-td {
+  border-right: none !important;
+  border-bottom: 1px solid var(--apple-glass-hairline) !important;
+  transition: background-color 0.18s var(--apple-ease);
+}
+
+.n-checkbox .n-checkbox-box {
+  border-radius: 6px !important;
+  border: 1.5px solid rgba(15, 23, 42, 0.24);
+}
+
+:root[data-theme='dark'] .n-checkbox .n-checkbox-box {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.n-data-table .n-data-table-tr:last-child .n-data-table-td {
+  border-bottom: none !important;
+}
+
+.n-data-table .n-badge-sup {
+  background-color: var(--apple-badge-bg) !important;
+  color: var(--apple-badge-text) !important;
+  border: 1px solid var(--apple-badge-border);
+  box-shadow: none !important;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 0 7px !important;
+  border-radius: var(--apple-radius-pill) !important;
+}
+
+/* =========================================================
+   公共毛玻璃工具条与玻璃容器辅助类（高透液态玻璃 + 顶部高光）
+   ========================================================= */
+.apple-glass-panel {
+  background: var(--apple-glass-bg);
+  backdrop-filter: blur(26px) saturate(200%);
+  -webkit-backdrop-filter: blur(26px) saturate(200%);
+  border: 1px solid var(--apple-glass-border);
+  border-radius: var(--apple-radius-card);
+  box-shadow: var(--apple-glass-shadow), var(--apple-glass-inner-glow);
+  transition: box-shadow 0.28s var(--apple-ease), border-color 0.28s var(--apple-ease);
+}
+
+.apple-glass-bar {
+  background: var(--apple-glass-bg);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid var(--apple-glass-border);
+  border-radius: var(--apple-radius-panel);
+  box-shadow: var(--apple-glass-shadow), var(--apple-glass-inner-glow);
+}
+
+/* 分页按钮、开关与滑块的轻微果冻弹性反馈 */
+.n-pagination .n-pagination-item {
+  transition:
+    background-color 0.2s var(--apple-ease),
+    border-color 0.2s var(--apple-ease),
+    color 0.2s var(--apple-ease),
+    transform 0.34s var(--apple-spring) !important;
+}
+
+.n-pagination .n-pagination-item:not(.n-pagination-item--disabled):hover {
+  transform: scale(1.06);
+}
+
+.n-pagination .n-pagination-item:not(.n-pagination-item--disabled):active {
+  transform: scale(0.92);
+}
+
+.n-switch .n-switch__button {
+  transition: left 0.32s var(--apple-spring), width 0.26s var(--apple-spring), transform 0.32s var(--apple-spring) !important;
+}
+
+.n-switch:active .n-switch__button {
+  transform: scale(1.08, 0.94);
+}
+
+.n-slider-handle {
+  transition: transform 0.34s var(--apple-spring), box-shadow 0.24s var(--apple-ease) !important;
+}
+
+.n-slider-handle:hover,
+.n-slider-handle:active {
+  transform: scale(1.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n-button,
+  .n-tabs-tab,
+  .n-pagination-item,
+  .n-switch__button,
+  .n-slider-handle,
+  .brand-glass-icon {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}
+
+/* 轻盈 macOS 滚动条 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.26);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 128, 0.44);
+}

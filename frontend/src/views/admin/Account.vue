@@ -377,6 +377,7 @@ const columns = computed(() => [
     {
         title: t('actions'),
         key: 'actions',
+        width: 122,
         render(row) {
             return h('div', [
                 h(NMenu, {
@@ -531,54 +532,61 @@ onMounted(async () => {
                 </n-button>
             </template>
         </n-modal>
-        <n-input-group style="margin-bottom: 10px;">
-            <n-input v-model:value="addressQuery" clearable :placeholder="t('addressQueryTip')"
-                @keydown.enter="searchData" />
-            <n-button @click="searchData" type="primary" tertiary>
-                {{ t('query') }}
-            </n-button>
-        </n-input-group>
-
-        <n-space v-if="showMultiActionBar" style="margin-bottom: 10px;">
-            <n-button @click="multiActionSelectAll" tertiary>
-                {{ t('selectAll') }}
-            </n-button>
-            <n-button @click="multiActionUnselectAll" tertiary>
-                {{ t('unselectAll') }}
-            </n-button>
-            <n-popconfirm @positive-click="multiActionDeleteAccounts">
-                <template #trigger>
-                    <n-button tertiary type="error">{{ t('multiDelete') }}</n-button>
-                </template>
-                {{ t('multiDeleteTip') }}
-            </n-popconfirm>
-            <n-popconfirm @positive-click="multiActionClearInbox">
-                <template #trigger>
-                    <n-button tertiary type="warning">{{ t('multiClearInbox') }}</n-button>
-                </template>
-                {{ t('multiClearInboxTip') }}
-            </n-popconfirm>
-            <n-popconfirm @positive-click="multiActionClearSentItems">
-                <template #trigger>
-                    <n-button tertiary type="warning">{{ t('multiClearSentItems') }}</n-button>
-                </template>
-                {{ t('multiClearSentItemsTip') }}
-            </n-popconfirm>
-            <n-tag type="info">
-                {{ t('selectedItems') }}: {{ selectedCount }}
-            </n-tag>
-        </n-space>
-        <div style="overflow: auto;">
-            <div style="display: inline-block;">
-                <n-pagination v-model:page="page" v-model:page-size="pageSize" :item-count="count"
-                    :page-sizes="[20, 50, 100]" show-size-picker>
-                    <template #prefix="{ itemCount }">
-                        {{ t('itemCount') }}: {{ itemCount }}
-                    </template>
-                </n-pagination>
+        <div class="account-panel apple-glass-panel">
+            <div class="account-toolbar">
+                <n-input-group class="account-search-group">
+                    <n-input v-model:value="addressQuery" clearable :placeholder="t('addressQueryTip')"
+                        @keydown.enter="searchData" />
+                    <n-button @click="searchData" type="primary">
+                        {{ t('query') }}
+                    </n-button>
+                </n-input-group>
+                <div class="account-pagination-wrap">
+                    <n-pagination v-model:page="page" v-model:page-size="pageSize" :item-count="count"
+                        :page-sizes="[20, 50, 100]" size="small" show-size-picker>
+                        <template #prefix="{ itemCount }">
+                            <span class="account-item-count">{{ t('itemCount') }}: {{ itemCount }}</span>
+                        </template>
+                    </n-pagination>
+                </div>
             </div>
-            <n-data-table v-model:checked-row-keys="checkedRowKeys" :columns="columns" :data="data" :bordered="false"
-                :row-key="row => row.id" remote @update:sorter="handleSorterChange" embedded />
+
+            <div v-if="showMultiActionBar" class="account-multi-bar">
+                <n-space align="center" :size="[8, 8]">
+                    <n-button @click="multiActionSelectAll" size="small" tertiary>
+                        {{ t('selectAll') }}
+                    </n-button>
+                    <n-button @click="multiActionUnselectAll" size="small" tertiary>
+                        {{ t('unselectAll') }}
+                    </n-button>
+                    <n-popconfirm @positive-click="multiActionDeleteAccounts">
+                        <template #trigger>
+                            <n-button size="small" tertiary type="error">{{ t('multiDelete') }}</n-button>
+                        </template>
+                        {{ t('multiDeleteTip') }}
+                    </n-popconfirm>
+                    <n-popconfirm @positive-click="multiActionClearInbox">
+                        <template #trigger>
+                            <n-button size="small" tertiary type="warning">{{ t('multiClearInbox') }}</n-button>
+                        </template>
+                        {{ t('multiClearInboxTip') }}
+                    </n-popconfirm>
+                    <n-popconfirm @positive-click="multiActionClearSentItems">
+                        <template #trigger>
+                            <n-button size="small" tertiary type="warning">{{ t('multiClearSentItems') }}</n-button>
+                        </template>
+                        {{ t('multiClearSentItemsTip') }}
+                    </n-popconfirm>
+                    <n-tag type="info" size="small" :bordered="false">
+                        {{ t('selectedItems') }}: {{ selectedCount }}
+                    </n-tag>
+                </n-space>
+            </div>
+
+            <div class="account-table-scroll">
+                <n-data-table v-model:checked-row-keys="checkedRowKeys" :columns="columns" :data="data" :bordered="false"
+                    :row-key="row => row.id" remote @update:sorter="handleSorterChange" />
+            </div>
         </div>
 
         <!-- Multi-action progress modal -->
@@ -596,12 +604,74 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.n-pagination {
-    margin-top: 10px;
-    margin-bottom: 10px;
+.account-panel {
+    padding: 18px 20px 20px;
+}
+
+.account-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    margin-bottom: 14px;
+}
+
+.account-search-group {
+    flex: 1 1 280px;
+    max-width: 440px;
+}
+
+.account-search-group :deep(.n-input) {
+    border-top-left-radius: 9999px !important;
+    border-bottom-left-radius: 9999px !important;
+}
+
+.account-search-group :deep(.n-button) {
+    border-top-right-radius: 9999px !important;
+    border-bottom-right-radius: 9999px !important;
+    padding-inline: 18px;
+}
+
+.account-pagination-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.account-item-count {
+    font-size: 13px;
+    color: var(--apple-text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.account-multi-bar {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--apple-surface-subtle);
+}
+
+.account-table-scroll {
+    overflow-x: auto;
+    border-radius: 14px;
 }
 
 .n-data-table {
-    min-width: 1000px;
+    width: 100%;
+    min-width: 780px;
+}
+
+.account-table-scroll :deep(.n-data-table-td .n-menu-item-content) {
+    padding: 0 8px !important;
+}
+
+@media (max-width: 640px) {
+    .account-panel {
+        padding: 14px 12px 16px;
+    }
+
+    .account-search-group {
+        max-width: 100%;
+    }
 }
 </style>

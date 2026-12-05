@@ -287,15 +287,16 @@ onMounted(async () => {
         <n-alert v-if="userSettings.user_email" :show-icon="false" :bordered="false" closable>
             <span>{{ t('bindUserInfo') }}</span>
         </n-alert>
-        <n-tabs v-if="openSettings.fetched" v-model:value="tabValue" size="large" justify-content="space-evenly">
+        <n-tabs v-if="openSettings.fetched" v-model:value="tabValue" class="apple-segmented-tabs" size="medium"
+            justify-content="space-evenly">
             <n-tab-pane name="signin" :tab="loginAndBindTag">
-                <n-form>
+                <n-form class="login-form">
                     <div v-if="loginMethod === 'password'">
                         <n-form-item-row :label="t('email')" required>
-                            <n-input v-model:value="loginAddress" />
+                            <n-input v-model:value="loginAddress" size="large" />
                         </n-form-item-row>
                         <n-form-item-row :label="t('password')" required>
-                            <n-input v-model:value="loginPassword" type="password" show-password-on="click"
+                            <n-input v-model:value="loginPassword" size="large" type="password" show-password-on="click"
                                 @keyup.enter="login" />
                         </n-form-item-row>
                     </div>
@@ -317,13 +318,13 @@ onMounted(async () => {
                         </n-button>
                     </div>
 
-                    <n-button @click="login" :loading="loading" type="primary" block secondary strong>
+                    <n-button @click="login" :loading="loading" type="primary" size="large" block strong class="login-submit-btn">
                         <template #icon>
                             <n-icon :component="EmailOutlined" />
                         </template>
                         {{ loginAndBindTag }}
                     </n-button>
-                    <n-button v-if="showNewAddressTab" @click="tabValue = 'register'" block secondary strong>
+                    <n-button v-if="showNewAddressTab" @click="tabValue = 'register'" size="large" block secondary strong>
                         <template #icon>
                             <n-icon :component="NewLabelOutlined" />
                         </template>
@@ -394,7 +395,7 @@ onMounted(async () => {
                             </div>
                         </n-form-item-row>
                         <Turnstile v-model:value="cfToken" />
-                        <n-button type="primary" block secondary strong @click="newEmail" :loading="loading"
+                        <n-button type="primary" size="large" block strong class="login-submit-btn" @click="newEmail" :loading="loading"
                             :disabled="(subdomainMode === 'custom' && !customSubdomain.trim()) || (expiryEnabled && expiryMode === 'custom' && !expiresAt)">
                             <template #icon>
                                 <n-icon :component="NewLabelOutlined" />
@@ -428,13 +429,25 @@ onMounted(async () => {
 
 <style scoped>
 .n-alert {
-    margin-top: 10px;
-    margin-bottom: 10px;
+    margin-top: 8px;
+    margin-bottom: 12px;
     text-align: center;
 }
 
+.login-form :deep(.n-form-item-label__text) {
+    font-weight: 500;
+    font-size: 13.5px;
+    color: var(--apple-text-secondary);
+}
+
+.login-submit-btn {
+    margin-top: 14px !important;
+    height: 44px;
+    font-size: 15px;
+}
+
 .n-form .n-button {
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 .redeem-entry-section {
@@ -455,7 +468,7 @@ onMounted(async () => {
 .switch-login-button {
     display: flex;
     justify-content: center;
-    margin: 10px 0;
+    margin: 6px 0 4px;
 }
 
 .n-form {

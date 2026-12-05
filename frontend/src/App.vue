@@ -8,11 +8,11 @@ import { useI18n } from 'vue-i18n'
 import { useGlobalState } from './store'
 import { useIsMobile } from './utils/composables'
 import Header from './views/Header.vue';
-import Footer from './views/Footer.vue';
 import { api } from './api'
 import { getNaiveLocaleConfig } from './i18n/naive-locale'
 import { DEFAULT_LOCALE, isSupportedLocale } from './i18n/utils'
 import { APP_CONFIG } from './config'
+import { lightThemeOverrides, darkThemeOverrides } from './styles/theme-overrides'
 
 const {
   isDark, loading, useSideMargin, telegramApp, isTelegram
@@ -21,6 +21,7 @@ const adClient = APP_CONFIG.GOOGLE_AD_CLIENT;
 const adSlot = APP_CONFIG.GOOGLE_AD_SLOT;
 const { locale } = useI18n({ useScope: 'global' });
 const theme = computed(() => isDark.value ? darkTheme : null)
+const themeOverrides = computed(() => isDark.value ? darkThemeOverrides : lightThemeOverrides)
 const localeConfig = computed(() => getNaiveLocaleConfig(isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE))
 const isMobile = useIsMobile()
 const showSideMargin = computed(() => !isMobile.value && useSideMargin.value);
@@ -30,6 +31,8 @@ const gridMaxCols = computed(() => showAd.value ? 8 : 12);
 watchEffect(() => {
   if (typeof document === 'undefined') return
   document.documentElement.lang = isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE
+  document.documentElement.dataset.theme = isDark.value ? 'dark' : 'light'
+  document.documentElement.style.colorScheme = isDark.value ? 'dark' : 'light'
 })
 
 if (showAd.value) {
@@ -88,7 +91,12 @@ onMounted(async () => {
 </script>
 
 <template>
-  <n-config-provider :locale="localeConfig.locale" :date-locale="localeConfig.dateLocale" :theme="theme">
+  <n-config-provider
+    :locale="localeConfig.locale"
+    :date-locale="localeConfig.dateLocale"
+    :theme="theme"
+    :theme-overrides="themeOverrides"
+  >
     <n-global-style />
     <n-spin description="loading..." :show="loading">
       <n-notification-provider container-style="margin-top: 60px;">
@@ -102,12 +110,13 @@ onMounted(async () => {
             </n-gi>
             <n-gi :span="!showSideMargin ? gridMaxCols : (gridMaxCols - 2)">
               <div class="main">
-                <n-space vertical>
-                  <n-layout style="min-height: 80vh;">
+                <n-space vertical :size="16">
+                  <n-layout class="app-shell-layout">
                     <Header />
-                    <router-view></router-view>
+                    <div class="app-view-container">
+                      <router-view></router-view>
+                    </div>
                   </n-layout>
-                  <Footer />
                 </n-space>
               </div>
             </n-gi>
@@ -145,23 +154,43 @@ onMounted(async () => {
 
 <style scoped>
 .side {
-  height: 100vh;
+  min-height: 100vh;
 }
 
 .main {
-  height: 100vh;
+  min-height: 100vh;
+  padding: 12px 14px 20px;
   text-align: center;
+  box-sizing: border-box;
+}
+
+.app-shell-layout {
+  min-height: calc(100vh - 36px);
+}
+
+.app-view-container {
+  padding-top: 14px;
 }
 
 .n-grid {
-  height: 100%;
+  min-height: 100%;
 }
 
 .n-gi {
-  height: 100%;
+  min-height: 100%;
 }
 
 .n-space {
-  height: 100%;
+  min-height: 100%;
+}
+
+@media (max-width: 768px) {
+  .main {
+    padding: 8px 10px 16px;
+  }
+
+  .app-view-container {
+    padding-top: 10px;
+  }
 }
 </style>

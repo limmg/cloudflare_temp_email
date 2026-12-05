@@ -1,5 +1,5 @@
 <script setup>
-import { defineAsyncComponent, onMounted, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, watch } from 'vue'
 import { useScopedI18n } from '@/i18n/app'
 import { useRoute } from 'vue-router'
 
@@ -16,13 +16,13 @@ import AccountSettings from './index/AccountSettings.vue';
 import Appearance from './common/Appearance.vue';
 import Webhook from './index/Webhook.vue';
 import Attachment from './index/Attachment.vue';
-import About from './common/About.vue';
 import SimpleIndex from './index/SimpleIndex.vue';
 
 const { loading, settings, openSettings, indexTab, globalTabplacement, useSimpleIndex } = useGlobalState()
 const message = useMessage()
 const route = useRoute()
 const isMobile = useIsMobile()
+const effectiveTabPlacement = computed(() => isMobile.value ? 'top' : globalTabplacement.value)
 
 const SendMail = defineAsyncComponent(() => {
   loading.value = true;
@@ -98,6 +98,9 @@ watch(route, () => {
 })
 
 onMounted(() => {
+  if (indexTab.value === 'about') {
+    indexTab.value = 'mailbox';
+  }
   if (route.query.mail_id) {
     showMailIdQuery.value = true;
     mailIdQuery.value = route.query.mail_id;
@@ -113,7 +116,7 @@ onMounted(() => {
     </div>
     <div v-else>
       <AddressBar />
-      <n-tabs v-if="settings.address" type="card" v-model:value="indexTab" :placement="globalTabplacement">
+      <n-tabs v-if="settings.address" type="card" v-model:value="indexTab" :placement="effectiveTabPlacement">
         <template #prefix v-if="!isMobile">
           <n-button @click="useSimpleIndex = true" tertiary size="small">
             <template #icon>
@@ -160,9 +163,6 @@ onMounted(() => {
         </n-tab-pane>
         <n-tab-pane v-if="openSettings.isS3Enabled" name="s3_attachment" :tab="t('s3Attachment')">
           <Attachment />
-        </n-tab-pane>
-        <n-tab-pane v-if="openSettings.enableIndexAbout" name="about" :tab="t('about')">
-          <About />
         </n-tab-pane>
       </n-tabs>
     </div>

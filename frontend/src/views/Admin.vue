@@ -6,6 +6,7 @@ import { useRouter } from 'vue-router'
 import { useGlobalState } from '../store'
 import { api } from '../api'
 import { getRouterPathWithLang, hashPassword } from '../utils'
+import { useIsMobile } from '../utils/composables'
 import Turnstile from '../components/Turnstile.vue'
 
 import SenderAccess from './admin/SenderAccess.vue'
@@ -20,7 +21,6 @@ import UserOauth2Settings from './admin/UserOauth2Settings.vue';
 import RoleAddressConfig from './admin/RoleAddressConfig.vue';
 import Mails from './admin/Mails.vue';
 import MailsUnknow from './admin/MailsUnknow.vue';
-import About from './common/About.vue';
 import Maintenance from './admin/Maintenance.vue';
 import DatabaseManager from './admin/DatabaseManager.vue';
 import Appearance from './common/Appearance.vue';
@@ -39,6 +39,8 @@ const {
 } = useGlobalState()
 const message = useMessage()
 const router = useRouter()
+const isMobile = useIsMobile()
+const effectiveTabPlacement = computed(() => isMobile.value ? 'top' : globalTabplacement.value)
 
 const SendMail = defineAsyncComponent(() => {
   loading.value = true;
@@ -99,6 +101,9 @@ const currentLoginMethod = computed(() => {
 })
 
 onMounted(async () => {
+  if (adminTab.value === 'about') {
+    adminTab.value = 'account';
+  }
   // make sure openSettings is fetched for turnstile check
   if (!openSettings.value.fetched) await api.getOpenSettings(message);
   // make sure user_id is fetched
@@ -107,7 +112,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div v-if="openSettings.fetched && userSettings.fetched">
+  <div v-if="openSettings.fetched && userSettings.fetched" class="admin-workspace">
     <n-modal v-model:show="showAdminPasswordModal" :closable="false" :closeOnEsc="false" :maskClosable="false"
       preset="dialog" :title="t('accessHeader')">
       <p>{{ t('accessTip') }}</p>
@@ -119,7 +124,7 @@ onMounted(async () => {
         </n-button>
       </template>
     </n-modal>
-    <n-tabs v-if="showAdminPage" type="card" v-model:value="adminTab" :placement="globalTabplacement">
+    <n-tabs v-if="showAdminPage" type="card" v-model:value="adminTab" :placement="effectiveTabPlacement">
       <n-tab-pane name="qucickSetup" :tab="t('qucickSetup')">
         <n-tabs key="quick-setup-tabs" type="bar" justify-content="center" animated>
           <n-tab-pane name="database" :tab="t('database')">
@@ -222,21 +227,18 @@ onMounted(async () => {
         <Appearance />
       </n-tab-pane>
       <n-tab-pane name="adminAccount" :tab="t('adminAccount')">
-        <div style="display: flex; justify-content: center; padding: 20px;">
-          <n-card style="width: 600px;">
-            <n-space vertical>
+        <div class="admin-account-wrap">
+          <n-card class="admin-account-card">
+            <n-space vertical :size="14">
               <n-text strong>{{ t('loginMethod') }}</n-text>
-              <n-text>{{ currentLoginMethod }}</n-text>
+              <n-text depth="2">{{ currentLoginMethod }}</n-text>
               <n-divider v-if="isAdminPasswordLogin" />
-              <n-button v-if="isAdminPasswordLogin" type="warning" @click="showLogoutModal = true" block>
+              <n-button v-if="isAdminPasswordLogin" type="warning" secondary strong @click="showLogoutModal = true" block>
                 {{ t('logout') }}
               </n-button>
             </n-space>
           </n-card>
         </div>
-      </n-tab-pane>
-      <n-tab-pane name="about" :tab="t('about')">
-        <About />
       </n-tab-pane>
     </n-tabs>
     <n-modal v-model:show="showLogoutModal" preset="dialog" :title="t('logoutConfirmTitle')">
@@ -251,6 +253,21 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.admin-workspace {
+  text-align: left;
+}
+
+.admin-account-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 20px 8px;
+}
+
+.admin-account-card {
+  width: 100%;
+  max-width: 560px;
+}
+
 .n-pagination {
   margin-top: 10px;
   margin-bottom: 10px;

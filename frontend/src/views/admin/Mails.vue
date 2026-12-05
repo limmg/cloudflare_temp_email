@@ -32,16 +32,39 @@ const deleteMail = async (curMailId) => {
 </script>
 
 <template>
-    <div style="margin-top: 10px;">
-        <n-input-group>
-            <n-input v-model:value="adminMailTabAddress" :placeholder="t('addressQueryTip')"
-                @keydown.enter="queryMail" clearable />
-            <n-button @click="queryMail" type="primary" tertiary>
-                {{ t('query') }}
-            </n-button>
-        </n-input-group>
-        <div style="margin-top: 10px;"></div>
+    <div class="admin-mails-wrap">
+        <div class="admin-mails-search apple-glass-bar">
+            <n-input-group class="admin-mails-search__group">
+                <n-input v-model:value="adminMailTabAddress" :placeholder="t('addressQueryTip')"
+                    @keydown.enter="queryMail" clearable />
+                <n-button @click="queryMail" type="primary">
+                    {{ t('query') }}
+                </n-button>
+            </n-input-group>
+        </div>
         <MailBox :key="mailBoxKey" :enableUserDeleteEmail="true" :fetchMailData="fetchMailData"
             :deleteMail="deleteMail" :showFilterInput="true" />
     </div>
 </template>
+
+<style scoped>
+.admin-mails-wrap {
+    margin-top: 6px;
+}
+
+.admin-mails-search {
+    padding: 10px 14px;
+    margin-bottom: 12px;
+}
+
+.admin-mails-search__group :deep(.n-input) {
+    border-top-left-radius: 9999px !important;
+    border-bottom-left-radius: 9999px !important;
+}
+
+.admin-mails-search__group :deep(.n-button) {
+    border-top-right-radius: 9999px !important;
+    border-bottom-right-radius: 9999px !important;
+    padding-inline: 18px;
+}
+</style>
